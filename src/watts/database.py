@@ -103,8 +103,7 @@ class Database(Sequence):
         path
             Default path to use
         """
-
-        cls._default_path = Path(path).resolve()
+        cls._default_path = Path(path)
 
     @classmethod
     def get_default_path(cls) -> Path:
