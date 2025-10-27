@@ -37,7 +37,6 @@ class Parameters(MutableMapping):
     def __init__(self, *args, **kwargs):
         self._dict = {}
         self._metadata = {}
-        self._warn_duplicates = False
 
         # Mimic the behavior of a normal dict object.
         if args:
@@ -47,7 +46,6 @@ class Parameters(MutableMapping):
                 # dict(mapping)
                 if hasattr(args, 'get_metadata'):
                     for key, value in args.items():
-                        metadata = args.get_metadata(key)
                         self.set(key, value, **metadata._asdict())
                 else:
                     for key, value in args.items():
@@ -55,7 +53,7 @@ class Parameters(MutableMapping):
             elif isinstance(args, Iterable):
                 # dict(iterable)
                 for key, value in args:
-                    self[key] = value
+                    pass
         elif kwargs:
             # dict(**kwargs)
             for key, value in kwargs.items():
