@@ -150,8 +150,16 @@ class Database(Sequence):
 
     def show_summary(self):
         """Show a summary of results in database"""
-        for result in self._results:
-            rel_path = result.base_path.relative_to(self.path)
-            print(result.time, result.plugin, str(rel_path),
-                  f"({len(result.inputs)} inputs)",
-                  f"({len(result.outputs)} outputs)")
+        print(f"Database Summary")
+        print(f"================")
+        print(f"Path: {self.path}")
+        print(f"Total results: {len(self._results)}")
+        print()
+    
+        if self._results:
+            print("Results:")
+            print("--------")
+            for i, result in enumerate(self._results):
+                print(f"{i}: {result}")
+        else:
+            print("No results in database.")
